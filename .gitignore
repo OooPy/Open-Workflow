@@ -1,0 +1,116 @@
+# ============================================================
+# Open-Workflow .gitignore
+# 定位：从 AIdiji 开放的、可公开的工作流与信息仓库
+# 原则：敏感信息、本机固定路径、个人隐私一律排除
+# ============================================================
+
+# ---------- 凭据 / 密钥（最高优先级，绝不入库） ----------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.*
+credentials*
+*credential*
+*token*
+*.cookie
+cookies.txt
+*_auth*
+
+# ---------- 个人 / 客户隐私数据 ----------
+*.pid
+手机号*
+*手机号*
+身份证*
+*隐私*
+
+# ---------- 本机固定路径配置（开放仓库不应含） ----------
+# 任何记录本机绝对路径的本地配置
+**/机器环境.md
+**/local_paths.*
+*local-config*
+*.local.*
+# Windows 绝对路径硬编码配置
+path_map*.json
+machine_*.yaml
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+dmypy.json
+
+# ---------- 数据文件（通常含业务/隐私数据，不开放） ----------
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+*.mdb
+# 大数据导出
+*.csv
+*.xlsx
+*.xls
+# 如确需开放样例数据，用 ! 显式放行：!samples/*.csv
+
+# ---------- 日志 / 运行产物 ----------
+*.log
+logs/
+_output/
+output/
+tmp/
+temp/
+*.tmp
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+*.ipynb_meta
+
+# ---------- IDE / 编辑器 ----------
+.vscode/
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+ehthumbs.db
+
+# ---------- Git / 仓库元（避免误传其他仓库信息） ----------
+# 仅忽略其他仓库的嵌套 .git，本仓库自身 .git 正常工作
+/*/.git/
+/*/*/.git/
