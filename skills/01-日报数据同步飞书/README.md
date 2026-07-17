@@ -53,7 +53,7 @@ python scripts/check_env.py       # 在仓库根目录
 ### 第 3 步：填配置
 
 ```bash
-cd workflows/01-日报数据同步飞书/config
+cd skills/01-日报数据同步飞书/config
 cp tables.example.yaml tables.yaml      # 填入你的表信息
 cp .env.example .env                    # 填入飞书 token
 ```
@@ -63,7 +63,7 @@ cp .env.example .env                    # 填入飞书 token
 ### 第 4 步：dry-run 预览
 
 ```bash
-cd workflows/01-日报数据同步飞书
+cd skills/01-日报数据同步飞书
 python scripts/run_daily.py --date 2026-07-17 --dry-run
 ```
 

@@ -29,7 +29,7 @@ from typing import Any
 
 # 把 feishu_sync_engine 包加入 sys.path（仓库根/packages 在 sys.path）
 _SCRIPT_DIR = Path(__file__).resolve().parent
-_REPO_ROOT = _SCRIPT_DIR.parents[2]  # workflows/01-.../scripts → Open Workflow 根
+_REPO_ROOT = _SCRIPT_DIR.parents[2]  # skills/01-.../scripts → Open Workflow 根
 _PACKAGES_DIR = _REPO_ROOT / "packages"
 if str(_PACKAGES_DIR) not in sys.path:
     sys.path.insert(0, str(_PACKAGES_DIR))

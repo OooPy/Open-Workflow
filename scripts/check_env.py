@@ -92,7 +92,7 @@ def main() -> int:
     print("\n" + "=" * 50)
     if all_ok:
         print("🎉 核心环境就绪！可以开始用 workflow 了。")
-        print("   第一个 workflow：workflows/01-日报数据同步飞书/README.md")
+        print("   第一个 workflow：skills/01-日报数据同步飞书/README.md")
     else:
         print("⚠️ 有必需项缺失，按上面提示补齐后再跑一次本检查。")
     print("=" * 50)
