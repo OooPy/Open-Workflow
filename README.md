@@ -1,25 +1,68 @@
 # Open-Workflow
 
-可公开开放的工作流与信息仓库。从内部工作区（AIdiji）抽取通用、可复用的工作流、文档、脚本，去敏后开放。
+可公开开放的工作流仓库。把经过实战验证的自动化工作流，**脱敏后**开放给任何人使用——clone 下来，换上你自己的配置，本地就能跑。
 
-## 仓库定位
+## 适合谁
 
-- **放什么**：与具体店铺、平台账号、本机路径无关的通用工作流、方法论、模板、可复用脚本。
-- **不放什么**：凭据/密钥、客户隐私、本机固定路径、平台账号信息、店铺经营数据。详见 [`docs/开放迁移指南.md`](docs/开放迁移指南.md)。
+- 想自动化日常数据同步、报表生成、平台操作的人
+- 不想从零造轮子，想直接复用成熟工作流的人
+- 即使是新手，照着 README 也能跑起来的人
 
-## 目录结构（规划）
+## 快速开始
+
+```bash
+# 1. clone
+git clone https://github.com/OooPy/Open-Workflow.git
+cd Open-Workflow
+
+# 2. 装依赖（Python + Node.js 都要）
+pip install -r packages/feishu_sync_engine/requirements.txt
+npm install -g @larksuite/cli     # 飞书 API 载体
+
+# 3. 环境自检（缺啥提示装啥）
+python scripts/check_env.py
+
+# 4. 选一个 workflow 开始
+#    第一个现成的：飞书日报数据同步
+cd workflows/01-日报数据同步飞书
+#    按 README.md 的 5 步上手
+```
+
+## 目录结构
 
 ```
 Open-Workflow/
-├── README.md              # 本文件
-├── .gitignore             # 排除规则（敏感/路径/数据）
+├── README.md
 ├── docs/
-│   └── 开放迁移指南.md     # 从内部仓库迁移的检查清单
-├── workflows/             # 通用工作流（去敏后的流程文档）
-├── templates/             # 可复用模板（配置、脚本骨架）
-└── scripts/               # 通用工具脚本（无硬编码路径/凭据）
+│   ├── 飞书环境准备.md         # 小白向：lark-cli 安装 + 飞书应用授权全流程
+│   └── 开放迁移指南.md         # 往本仓库加内容前的脱敏检查清单
+├── packages/                    # 可复用工具包（各 workflow 共享）
+│   └── feishu_sync_engine/     #   飞书同步引擎（读写电子表格/多维表/云文档）
+├── workflows/                   # 完整 workflow 项目（每个都能独立跑）
+│   └── 01-日报数据同步飞书/     #   第一个：日报数据 → 飞书长期库
+├── templates/                   # 可复用配置模板
+└── scripts/                     # 通用工具脚本
+    └── check_env.py            #   环境自检
 ```
 
-## 使用
+## 现有 workflow
 
-本仓库与内部 AIdiji 工作区**相互独立**，互不 import。迁移内容时按 [`docs/开放迁移指南.md`](docs/开放迁移指南.md) 逐项检查后再提交。
+| Workflow | 做什么 | 文档 |
+|---|---|---|
+| 01-日报数据同步飞书 | 把每日数据（多维表/本地库）append_only 归档到飞书长期历史库 | [README](workflows/01-日报数据同步飞书/README.md) |
+
+## 现有工具包
+
+| 包 | 能力 | 文档 |
+|---|---|---|
+| feishu_sync_engine | 飞书电子表格/多维表/云文档的通用读写，含 dry-run 双闸、field_id 锚点、写后复核 | [README](packages/feishu_sync_engine/README.md) |
+
+## 仓库定位与边界
+
+- **放什么**：与具体店铺、平台账号、本机路径无关的通用工作流、方法论、模板、可复用脚本。
+- **不放什么**：凭据/密钥、客户隐私、本机固定路径、平台账号信息、店铺经营数据。
+- **脱敏原则**：所有 token / table_id / 店铺名 / 品牌 / 真实数据都不入库，用 `${VAR}` 占位 + `.env`（已 gitignore）。详见 [`docs/开放迁移指南.md`](docs/开放迁移指南.md)。
+
+## 贡献新 workflow
+
+想往本仓库加新的工作流？按 [`docs/开放迁移指南.md`](docs/开放迁移指南.md) 的清单逐项脱敏检查后再提交。

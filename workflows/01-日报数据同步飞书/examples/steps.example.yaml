@@ -1,0 +1,17 @@
+# 下载阶段命令示例 —— 复制为 config/steps.yaml 后填入你的下载命令
+# 编排器 run_daily.py 会按顺序执行这些命令，把数据落到本地（供 source_type: local_duckdb 使用）
+#
+# {date} 占位会被替换为 --date 参数的值
+# 每条命令独立执行，失败则整个下载阶段失败（已完成的步骤下次不会重跑，除非 --reset）
+
+download_local:
+  # 示例：从某平台 API 拉取当日数据存入 DuckDB
+  - name: 拉取当日销售数据
+    command: python your_platform_puller.py --date {date} --output ./data/runtime.db
+
+  # 示例：从邮件附件下载
+  # - name: 下载邮件报表
+  #   command: python fetch_email_attachment.py --date {date}
+
+# 如果你的数据直接在飞书多维表（source_type: bitable），不需要下载阶段，
+# 留空即可：download_local: []

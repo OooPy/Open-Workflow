@@ -1,0 +1,51 @@
+# 表配置模板 —— 复制为 tables.yaml 后填入你自己的飞书表信息
+# 所有 ${VAR} 占位由 .env 环境变量解析（见 .env.example）
+#
+# 每张表定义「数据源 → 目标电子表格」的一条同步规则：
+#   source_type: bitable       = 从飞书多维表读 → 写飞书电子表格（适合数据已在多维表维护）
+#   source_type: local_duckdb  = 从本地 DuckDB 读 → 写飞书电子表格（适合数据先落本地库）
+
+# 目标电子表格（所有表共用一个长期历史库电子表格）
+target_spreadsheet_token: ${LONGTERM_SHEET_TOKEN}
+
+tables:
+  # 示例 1：多维表源 → 电子表格（最常见的「操作库 → 历史库」模式）
+  example_daily_from_bitable:
+    platform: <你的平台>              # 自由命名，如 jd / taobao / shop
+    source_type: bitable
+    source:
+      base_token: ${SOURCE_BASE_TOKEN}   # 源多维表 app_token
+      table_id: ${SOURCE_TABLE_ID}       # 源多维表 table_id
+      view_id: ""                        # 可选：指定视图；空则用默认视图
+    target:
+      sheet_title: 每日数据               # 目标电子表格里的 sheet 名（不存在会新建）
+    schema_key: daily_stats              # field_registry.json 里的注册 key
+    date_column: 日期                    # 源表日期列名（用于增量过滤）
+    unique_key: [日期]                   # 唯一键列名（用于 append_only 冲突检测）
+
+  # 示例 2：本地 DuckDB 源 → 电子表格（适合数据先下载到本地再同步）
+  example_daily_from_duckdb:
+    platform: <你的平台>
+    source_type: local_duckdb
+    source:
+      db_path: ./data/runtime.db         # DuckDB 文件路径（相对仓库根）
+      table_name: fact_daily              # DuckDB 内的表名
+    target:
+      sheet_title: 每日数据_本地
+    schema_key: daily_stats_local
+    date_column: date
+    unique_key: [date]
+
+  # 示例 3：多维表 → 多维表（走 sync_from_base.py，两端都是 Bitable）
+  # 适用：源表是当日操作库，目标表是全量历史库（都是飞书多维表格）
+  example_base_to_base:
+    platform: <你的平台>
+    source_type: base_to_base
+    source:
+      base_token: ${SRC_BASE_TOKEN}
+      table_id: ${SRC_TABLE_ID}
+      view_id: ""
+    target:
+      base_token: ${DST_BASE_TOKEN}
+      table_id: ${DST_TABLE_ID}
+    unique_key: [record_id]              # 去重键（同 key 已存在则跳过）

@@ -1,0 +1,9 @@
+# feishu_sync_engine 运行依赖
+# 另需 npm 工具：npm install -g @larksuite/cli （lark-cli，飞书 API 调用载体）
+# 图片下载/双栈鉴权另需：npm install -g feishu-mcp （feishu-tool，可选）
+
+requests>=2.31
+pandas>=2.0          # feishu_reader.read_sheet_dataframe 用（懒加载，不装也能用其余功能）
+duckdb>=0.9          # 本地运行库读写（仅「本地库→电子表格」同步模式需要）
+openpyxl>=3.1        # pandas excel 依赖
+python-dotenv>=1.0   # 加载 .env 到 os.environ
