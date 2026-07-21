@@ -62,6 +62,7 @@ Open-Workflow/
 | 项目 | 归类 | 做什么 | 文档 |
 |---|---|---|---|
 | 01-日报数据同步飞书 | skills | 把每日数据（多维表/本地库）append_only 归档到飞书长期历史库 | [README](skills/01-日报数据同步飞书/README.md) |
+| 京东到手价查询 | skills | CDP 抓取京东商家后台 market-risk 全量普惠到手价 + 活动明细, 写入飞书电子表格 A-F 六列 | [README](skills/京东到手价查询/README.md) |
 
 ## 现有工具包
 

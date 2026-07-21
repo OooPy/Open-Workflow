@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+output/
+.pytest_cache/
+
+# 真实配置(含 token), 不进版本库
+config/feishu.yaml
+config/.env

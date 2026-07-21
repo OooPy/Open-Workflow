@@ -1,0 +1,12 @@
+# 飞书表配置模板 —— 复制为 feishu.yaml 后填入真实值
+# ⚠️ feishu.yaml 已被 .gitignore 排除, 绝不会进版本库
+#
+# ${VAR} 占位由 .env 注入(见下方 .env.example)
+
+# 目标电子表格(写入到手价的表)
+# 怎么拿: 打开飞书电子表格, 看 URL 里的 spreadsheet_token
+spreadsheet_token: ${JD_PRICE_SPREADSHEET_TOKEN}
+
+# 目标 sheet 的 id(不是 sheet 名)
+# 怎么拿: lark-cli sheets list --spreadsheet-token <token>
+sheet_id: ${JD_PRICE_SHEET_ID}
