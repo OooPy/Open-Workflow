@@ -1,0 +1,49 @@
+version: 1
+
+task:
+  id: fictional-ocean-bag-demo
+  mode: manual_web
+  output_root: runs
+  prompt_language: en
+
+product:
+  category: fictional structured shoulder bag
+  summary: A compact ocean-blue bag used only as synthetic documentation data.
+  immutable_facts:
+    - Rectangular body with softly rounded corners.
+    - Ocean-blue pebbled surface and a single silver-tone front clasp.
+    - Narrow matching shoulder strap attached to both upper side panels.
+  forbidden_changes:
+    - Do not add logos, text, pockets, charms, or extra hardware.
+    - Do not change the ocean-blue color or silver-tone clasp.
+
+references:
+  require_identity: false
+  identity: []
+
+shots:
+  - id: demo-hero
+    role: synthetic text-only studio demonstration
+    count: 1
+    aspect_ratio: "1:1"
+    scene: Warm-white seamless studio background.
+    composition: Three-quarter front view with the full object centered.
+    lighting: Broad soft key light and a subtle contact shadow.
+    instructions:
+      - Keep every edge clean and the object physically grounded.
+
+prompt_rules:
+  positive:
+    - Photorealistic product photography with believable material response.
+  negative:
+    - No person, duplicate product, text, logo, watermark, collage, or border.
+
+qc:
+  aspect_ratio_tolerance: 0.08
+
+api:
+  model: gpt-image-2
+  quality: high
+  output_format: png
+  size_by_aspect_ratio:
+    "1:1": 1024x1024

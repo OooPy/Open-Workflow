@@ -1,0 +1,6 @@
+runs/
+/references/
+*.local.yaml
+.env
+.env.*
+!.env.example

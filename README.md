@@ -15,17 +15,14 @@
 git clone https://github.com/OooPy/Open-Workflow.git
 cd Open-Workflow
 
-# 2. 装依赖（Python + Node.js 都要）
-pip install -r packages/feishu_sync_engine/requirements.txt
-npm install -g @larksuite/cli     # 飞书 API 载体
+# 2. 选一个项目，按它自己的 README 安装最小依赖
+#    示例：AI 参考图智能生图（无需 Node.js / lark-cli）
+cd 工作流/AI参考图智能生图
+pip install -r requirements.txt
+#    按项目 README.md 的 5 步上手
 
-# 3. 环境自检（缺啥提示装啥）
-python scripts/check_env.py
-
-# 4. 选一个项目开始
-#    第一个现成的：飞书日报数据同步（归类 skills/）
-cd skills/01-日报数据同步飞书
-#    按 README.md 的 5 步上手
+# 飞书类项目另需 lark-cli，可在仓库根目录运行：
+# python scripts/check_env.py
 ```
 
 ## 目录结构
@@ -41,6 +38,7 @@ Open-Workflow/
 ├── skills/                      # 【技能类项目】每个子文件夹一个可复用的自动化技能
 │   └── 01-日报数据同步飞书/     #   日报数据 → 飞书长期库
 ├── 工作流/                      # 【工作流类项目】多步骤编排的完整流程
+│   └── AI参考图智能生图/         #   ProductTruthSet → Prompt → 生图 → QC
 ├── 智能体/                      # 【智能体类项目】AI agent 配置与提示词
 ├── templates/                   # 可复用配置模板
 └── scripts/                     # 通用工具脚本
@@ -63,6 +61,7 @@ Open-Workflow/
 |---|---|---|---|
 | 01-日报数据同步飞书 | skills | 把每日数据（多维表/本地库）append_only 归档到飞书长期历史库 | [README](skills/01-日报数据同步飞书/README.md) |
 | 京东到手价查询 | skills | CDP 抓取京东商家后台 market-risk 全量普惠到手价 + 活动明细, 写入飞书电子表格 A-F 六列 | [README](skills/京东到手价查询/README.md) |
+| AI参考图智能生图 | 工作流 | 把产品事实和参考图职责编译为逐图 Prompt，支持 ChatGPT 官网人工模式与可选 OpenAI 官方 API，含幂等状态、导入、QC 和人工验收 | [README](工作流/AI参考图智能生图/README.md) |
 
 ## 现有工具包
 

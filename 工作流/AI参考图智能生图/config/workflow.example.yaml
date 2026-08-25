@@ -1,0 +1,67 @@
+version: 1
+
+task:
+  id: my-reference-image-task
+  mode: manual_web
+  output_root: runs
+  prompt_language: en
+
+product:
+  category: structured shoulder bag
+  summary: A compact ocean-blue shoulder bag with a clean rectangular silhouette.
+  immutable_facts:
+    - Ocean-blue pebbled surface with consistent color on all panels.
+    - Rectangular body with softly rounded corners.
+    - One silver-tone rectangular clasp centered on the front flap.
+    - One narrow matching shoulder strap attached at both upper side panels.
+  forbidden_changes:
+    - Do not add or remove pockets, seams, straps, clasps, logos, or charms.
+    - Do not change the color, material texture, proportions, or hardware finish.
+
+references:
+  require_identity: true
+  identity:
+    - path: references/front.png
+      role: front silhouette, flap shape, clasp position, color, and surface texture
+    - path: references/side.png
+      role: side depth, strap attachment, panel construction, and physical thickness
+
+shots:
+  - id: studio-hero
+    role: clean studio hero image
+    count: 1
+    aspect_ratio: "1:1"
+    scene: Warm-white seamless studio background with no props touching the product.
+    composition: Three-quarter front view, product centered, full silhouette visible.
+    lighting: Large soft key light with restrained natural shadow and accurate color.
+    instructions:
+      - Keep the clasp and both strap attachments visible.
+  - id: lifestyle-detail
+    role: quiet lifestyle detail image
+    count: 1
+    aspect_ratio: "2:3"
+    scene: Minimal pale-stone console in a calm daylight interior.
+    composition: Product placed upright, slightly off-center, with enough negative space.
+    lighting: Soft side daylight with realistic material highlights.
+    instructions:
+      - The product remains the only commercial subject.
+
+prompt_rules:
+  positive:
+    - Photorealistic product photography with believable scale and material response.
+    - Preserve natural contact shadows and clean edge definition.
+  negative:
+    - No people, hands, duplicate products, floating parts, or impossible geometry.
+    - No brand text, invented lettering, watermark, or decorative typography.
+
+qc:
+  aspect_ratio_tolerance: 0.08
+
+api:
+  model: gpt-image-2
+  quality: high
+  output_format: png
+  size_by_aspect_ratio:
+    "1:1": 1024x1024
+    "2:3": 1024x1536
+    "3:2": 1536x1024
