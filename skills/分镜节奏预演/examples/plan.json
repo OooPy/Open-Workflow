@@ -1,0 +1,7 @@
+{
+  "aspect":"16:9",
+  "shots":[
+    {"id":"opening","method":"still","duration_ms":800,"files":["dawn.ppm"]},
+    {"id":"switch","method":"pair","duration_ms":1200,"files":["dawn.ppm","dusk.ppm"],"depends_on":["opening"]}
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"id":"c1","filename":"rain.mp4","time":"2030-04-02T16:15:00","location":"桥头","description":"河边路灯亮起来","in_ms":400,"out_ms":2600},
+  {"id":"c2","filename":"lights.mp4","time":"2030-04-03T18:10:00","location":"桥头","description":"亮起的小灯笼","transcript":"等雨停再走","in_ms":1200,"out_ms":5200},
+  {"id":"c3","filename":"train.mp4","time":"2030-04-03T19:12:00","location":"站台","description":"窗外红灯","meaning":"故事结尾"}
+]

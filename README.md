@@ -31,7 +31,9 @@ pip install -r requirements.txt
 python skills/飞书多维表字段格式/scripts/check_fields.py skills/飞书多维表字段格式/examples/sample.json
 ```
 
-下表从「上架资料历史合并」到「商品标题生成」的 23 个技能都提供离线示例和测试。按各自 README 安装依赖，再从对应技能目录运行 `python -m pytest -q tests`。在智能体中使用时，请保留整个技能目录和其中的 `SKILL.md`，以便找到脚本、模板和样例。
+下表从「上架资料历史合并」到「相册短片裁切与片单检查」的 40 个技能都提供离线示例和测试。按各自 README 安装依赖，再从对应技能目录运行 `python -m pytest -q tests`。在智能体中使用时，请保留整个技能目录和其中的 `SKILL.md`，以便找到脚本、模板和样例。
+
+核对销售或投放数据时，可以先在下表选择平台报表工具，检查本地导出的文件，再根据单品经营诊断的示例整理字段。商品图文策划、分镜节奏预演和相册裁切检查都可单独使用。各工具的输入格式见对应示例。
 
 想整理商品素材，可以先用「商品素材索引」查缺图，再用「商品图片质检」检查相似图，最后用「详情页拼接与切片」准备交付。每一步都可以单独使用。首次试用请先跑虚构示例，真实账单、平台导出和媒体文件请保存在仓库外。
 
@@ -97,6 +99,23 @@ Open-Workflow/
 | 商品图片质检 | skills | 检查坏图、近似图和图片质量，保留原件供人工复核 | [README](skills/商品图片质检/README.md) |
 | 详情页拼接与切片 | skills | 将详情图自然排序、统一宽度并连续分片，核对输出数量和字节大小 | [README](skills/详情页拼接与切片/README.md) |
 | 商品标题生成 | skills | 按给定类目、确认年份和属性优先级生成标题，保留已有标题并列出冲突 | [README](skills/商品标题生成/README.md) |
+| 跨店潜力商品分析 | skills | 按货号对照两个货盘，找出缺款并比较不同销量组的属性分布 | [README](skills/跨店潜力商品分析/README.md) |
+| 单品经营诊断 | skills | 汇总单品销售、流量、付费、利润趋势和关键词，标出资料缺口 | [README](skills/单品经营诊断/README.md) |
+| 退款原因交叉分析 | skills | 比较退款选项与匿名反馈的主题分布，列出需要进一步核查的线索 | [README](skills/退款原因交叉分析/README.md) |
+| 售后订单统计与去重 | skills | 按店铺和订单核对最新售后状态，区分待处理项与冲突 | [README](skills/售后订单统计与去重/README.md) |
+| 京东商智报表处理 | skills | 核对交易概况、商品销售和多级渠道报表，避免流量重复统计 | [README](skills/京东商智报表处理/README.md) |
+| 淘宝生意参谋报表处理 | skills | 检查店铺日报、商品排行、店铺流量来源的日期与字段 | [README](skills/淘宝生意参谋报表处理/README.md) |
+| 淘宝万相台推广报表分析 | skills | 核对账户、场景、计划、商品、人群、内容、地域七类投放报表 | [README](skills/淘宝万相台推广报表分析/README.md) |
+| 淘宝达摩盘数据处理 | skills | 解析商品级与店铺级报表，核对日期、主键和比例字段 | [README](skills/淘宝达摩盘数据处理/README.md) |
+| 得物商品销售日报处理 | skills | 核对商品销售日报，检查数值格式与来源文件 | [README](skills/得物商品销售日报处理/README.md) |
+| 本地 Office 自动化 | skills | 本地预览 Excel、CSV、TSV 和 Word，检查缺列，把模板字段填入 Word 副本 | [README](skills/本地%20Office%20自动化/README.md) |
+| SKU 名单清洗与差异对比 | skills | 保留前导零，预览追加或替换将新增、移除、保留哪些 SKU | [README](skills/SKU%20名单清洗与差异对比/README.md) |
+| 电商活动报价表核对 | skills | 按 SPU 对照两张报价与成本表，用自定义费用试算单件利润，列出缺项和冲突 | [README](skills/电商活动报价表核对/README.md) |
+| 商品主图批量排版 | skills | 筛选图片、统一尺寸并叠加自备标志，输出到新目录 | [README](skills/商品主图批量排版/README.md) |
+| 视频素材检索与整理 | skills | 按时间、描述、台词和地点检索本地素材清单，返回候选片段 | [README](skills/视频素材检索与整理/README.md) |
+| 分镜节奏预演 | skills | 校验镜头依赖与时长，按画幅制作本地分镜预演 | [README](skills/分镜节奏预演/README.md) |
+| 商品图文内容策划 | skills | 按商品属性安排多组图文的角色与拍摄角度，检查重复组合 | [README](skills/商品图文内容策划/README.md) |
+| 相册短片裁切与片单检查 | skills | 检查竖屏裁切是否保留指定主体，核对镜头时长及片单 | [README](skills/相册短片裁切与片单检查/README.md) |
 
 ## 现有工具包
 

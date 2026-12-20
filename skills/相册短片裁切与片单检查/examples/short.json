@@ -1,0 +1,17 @@
+{
+  "total_frames": 120,
+  "must_include": ["arch", "canal"],
+  "exclude": ["unused"],
+  "assets": [
+    {"id":"arch","kind":"image","width":1200,"height":900,"regions":[{"x":0.47,"y":0.1,"width":0.35,"height":0.8}]},
+    {"id":"canal","kind":"video","width":1920,"height":1080,"source_frames":90,"regions":[
+      {"x":0.15,"y":0.2,"width":0.12,"height":0.2},
+      {"x":0.69,"y":0.1,"width":0.19,"height":0.7}
+    ]},
+    {"id":"unused","kind":"image","width":900,"height":1600}
+  ],
+  "clips": [
+    {"id":"s1","asset":"arch","start":0,"end":60},
+    {"id":"s2","asset":"canal","start":54,"end":120,"overlap":6,"source_in":20}
+  ]
+}
