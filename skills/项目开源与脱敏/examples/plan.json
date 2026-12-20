@@ -1,0 +1,4 @@
+{
+  "files": ["guide.md"],
+  "replace": {"示例团队甲": "<YOUR_TEAM>"}
+}

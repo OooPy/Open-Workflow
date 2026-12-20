@@ -1,0 +1,63 @@
+{
+  "summary": {
+    "filter_status": "生效中",
+    "row_count": 3,
+    "detail_failure_count": 0,
+    "unique_product_id_count": 2,
+    "channels": [
+      {
+        "channel": "新客礼金",
+        "row_count": 1,
+        "page_count": 1,
+        "passes": 1,
+        "star_blank_count": 0,
+        "amount_shown_count": 1
+      },
+      {
+        "channel": "新品礼金",
+        "row_count": 1,
+        "page_count": 1,
+        "passes": 1,
+        "star_blank_count": 1,
+        "amount_shown_count": 0
+      },
+      {
+        "channel": "老客礼金",
+        "row_count": 1,
+        "page_count": 1,
+        "passes": 1,
+        "star_blank_count": 0,
+        "amount_shown_count": 1
+      }
+    ]
+  },
+  "rows": [
+    {
+      "channel": "新客礼金",
+      "product_id": "001",
+      "marketing_id": "101",
+      "signup_time": "2000-01-01 09:00:00",
+      "fee_rate": 0.15,
+      "stars": 3,
+      "first_order_gift_amount": 2.5
+    },
+    {
+      "channel": "新品礼金",
+      "product_id": "002",
+      "marketing_id": "102",
+      "signup_time": "2000-01-02 09:00:00",
+      "fee_rate": 0.15,
+      "stars": null,
+      "first_order_gift_amount": null
+    },
+    {
+      "channel": "老客礼金",
+      "product_id": "001",
+      "marketing_id": "103",
+      "signup_time": "2000-01-03 09:00:00",
+      "fee_rate": 0.15,
+      "stars": 3,
+      "first_order_gift_amount": 2.5
+    }
+  ]
+}

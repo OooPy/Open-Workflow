@@ -21,9 +21,17 @@ cd 工作流/AI参考图智能生图
 pip install -r requirements.txt
 #    按项目 README.md 的 5 步上手
 
-# 飞书类项目另需 lark-cli，可在仓库根目录运行：
+# 日报同步等需要连接飞书的项目可从仓库根目录检查 lark-cli 环境
 # python scripts/check_env.py
 ```
+
+想先跑一个不需要账号的例子，可以在仓库根目录用 Python 3.10+ 执行下面的命令。示例使用虚构记录，应返回一条有效记录和空的问题列表。
+
+```bash
+python skills/飞书多维表字段格式/scripts/check_fields.py skills/飞书多维表字段格式/examples/sample.json
+```
+
+下表中从「上架资料历史合并」到「飞书多维表字段格式」的十个技能都提供离线示例和测试。按各自 README 安装依赖，再从对应技能目录运行 `python -m pytest -q tests`。在智能体中使用时，请保留整个技能目录和其中的 `SKILL.md`，以便找到脚本、模板和样例。
 
 ## 目录结构
 
@@ -36,7 +44,9 @@ Open-Workflow/
 ├── packages/                    # 可复用工具包（各项目共享）
 │   └── feishu_sync_engine/     #   飞书同步引擎（读写电子表格/多维表/云文档）
 ├── skills/                      # 【技能类项目】每个子文件夹一个可复用的自动化技能
-│   └── 01-日报数据同步飞书/     #   日报数据 → 飞书长期库
+│   ├── 01-日报数据同步飞书/     #   日报数据 → 飞书长期库
+│   ├── 上架资料历史合并/         #   Excel 资料归档
+│   └── …                        #   完整列表见下方
 ├── 工作流/                      # 【工作流类项目】多步骤编排的完整流程
 │   └── AI参考图智能生图/         #   ProductTruthSet → Prompt → 生图 → QC
 ├── 智能体/                      # 【智能体类项目】AI agent 配置与提示词
@@ -62,6 +72,16 @@ Open-Workflow/
 | 01-日报数据同步飞书 | skills | 把每日数据（多维表/本地库）append_only 归档到飞书长期历史库 | [README](skills/01-日报数据同步飞书/README.md) |
 | 京东到手价查询 | skills | CDP 抓取京东商家后台 market-risk 全量普惠到手价 + 活动明细, 写入飞书电子表格 A-F 六列 | [README](skills/京东到手价查询/README.md) |
 | AI参考图智能生图 | 工作流 | 把产品事实和参考图职责编译为逐图 Prompt，支持 ChatGPT 官网人工模式与可选 OpenAI 官方 API，含幂等状态、导入、QC 和人工验收 | [README](工作流/AI参考图智能生图/README.md) |
+| 上架资料历史合并 | skills | 预览多份上架资料的重复项和公式风险，按计划合并纯值，备份后回读 | [README](skills/上架资料历史合并/README.md) |
+| 新货号视觉属性表制作 | skills | 根据货号匹配本地图片，在 Excel 副本中生成缩略图并列出缺图项 | [README](skills/新货号视觉属性表制作/README.md) |
+| 淘宝品牌新享统计 | skills | 核对活动明细与汇总，生成并回读 Excel 报表 | [README](skills/淘宝品牌新享统计/README.md) |
+| 淘宝智能优惠统计 | skills | 校验优惠明细分页与总数，汇总优惠数据 | [README](skills/淘宝智能优惠统计/README.md) |
+| 淘宝关键词流量解析 | skills | 解析关键词流量指标，生成分级和建议价格报告 | [README](skills/淘宝关键词流量解析/README.md) |
+| 货品定位卡 | skills | 将商品事实、受众与场景组织成可追溯的定位卡 | [README](skills/货品定位卡/README.md) |
+| 视频脚本策划 | skills | 整理镜头、成片顺序和实拍顺序，核算拍摄预算 | [README](skills/视频脚本策划/README.md) |
+| 项目开源与脱敏 | skills | 按文件清单预览敏感项和替换结果，生成独立的本地审阅目录 | [README](skills/项目开源与脱敏/README.md) |
+| 电商上架模板 | skills | 检查上架资料、规格、库存和图片，对照本地商品快照 | [README](skills/电商上架模板/README.md) |
+| 飞书多维表字段格式 | skills | 离线核对新增记录的字段类型、选项、时间和关联值 | [README](skills/飞书多维表字段格式/README.md) |
 
 ## 现有工具包
 

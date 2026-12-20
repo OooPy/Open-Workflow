@@ -1,0 +1,14 @@
+{
+  "schema": [
+    {"field_name":"名称","type":1},
+    {"field_name":"数量","type":2},
+    {"field_name":"进度","type":3,"property":{"options":[{"name":"未开始"},{"name":"完成"}]}},
+    {"field_name":"色系","type":4},
+    {"field_name":"已确认","type":7},
+    {"field_name":"说明","type":15}
+  ],
+  "records":[{"fields":{
+    "名称":"样品甲", "数量":0, "进度":"未开始", "色系":["蓝","白"],
+    "已确认":false, "说明":{"link":"https://example.org","text":"样例"}
+  }}]
+}
