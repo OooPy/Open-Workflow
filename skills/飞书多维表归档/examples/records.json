@@ -1,0 +1,10 @@
+{
+  "data": {
+    "has_more": false,
+    "total": 2,
+    "items": [
+      {"record_id":"sample-a","fields":{"名称":"纸飞机","状态":"完成","数量":0,"已核":true}},
+      {"record_id":"sample-b","fields":{"名称":"拼图","状态":"制作中","数量":2,"已核":false}}
+    ]
+  }
+}

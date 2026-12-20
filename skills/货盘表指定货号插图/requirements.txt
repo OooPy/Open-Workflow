@@ -1,0 +1,4 @@
+openpyxl>=3.1.3,<4
+Pillow>=10
+pytest>=8,<10
+# 仅 Windows 另存带图副本需另装 pywin32 和桌面 Excel。

@@ -1,0 +1,28 @@
+{
+  "account": "样例甲",
+  "start": "2031-05-01",
+  "end": "2031-05-02",
+  "scenes": ["关键词推广", "人群推广"],
+  "groups": {
+    "关键词推广": {
+      "total": 3,
+      "pages": [
+        {
+          "number": 1,
+          "rows": [
+            {"time": "2031-05-02 10:00:00", "source": "页面", "module": "计划相关", "type": "调整预算", "detail": "操作ID: 710 计划ID: 820 调整预算", "before": "4", "after": "6"},
+            {"time": "2031-05-02 09:30:00", "source": "页面", "module": "商品相关", "type": "暂停", "detail": "操作ID: 711 计划ID: 820 商品ID: 902 暂停推广"}
+          ]
+        },
+        {
+          "number": 2,
+          "last": true,
+          "rows": [
+            {"time": "2031-05-01T11:45:00+08:00", "source": "页面", "module": "单元相关", "type": "调整", "detail": "操作ID: 712 单元ID: 203 修改单元名称"}
+          ]
+        }
+      ]
+    },
+    "人群推广": {"total": 0, "empty_confirmed": true, "pages": []}
+  }
+}

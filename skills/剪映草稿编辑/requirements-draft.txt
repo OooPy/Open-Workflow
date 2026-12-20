@@ -1,0 +1,2 @@
+# 仅在 --build 时需要
+pyJianYingDraft==0.3.1

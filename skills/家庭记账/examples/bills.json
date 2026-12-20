@@ -1,0 +1,7 @@
+[
+ {"platform":"alipay","owner":"A","order_id":"p1","direction":"支出","amount":"30.00","status":"交易成功","category_raw":"餐饮"},
+ {"platform":"alipay","owner":"A","order_id":"p1_r1","direction":"收入","amount":"5.00","status":"退款成功","category_raw":"退款"},
+ {"platform":"wechat","owner":"B","order_id":"p2","direction":"支出","amount":"20.00","status":"已退款(￥3.00)","category_raw":"日用"},
+ {"platform":"wechat","owner":"B","order_id":"p2","direction":"支出","amount":"20.00","status":"已退款(￥3.00)","category_raw":"日用"},
+ {"platform":"alipay","owner":"A","order_id":"p3_r1","direction":"收入","amount":"7.00","status":"退款成功","category_raw":"退款"}
+]

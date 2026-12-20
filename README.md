@@ -31,7 +31,9 @@ pip install -r requirements.txt
 python skills/飞书多维表字段格式/scripts/check_fields.py skills/飞书多维表字段格式/examples/sample.json
 ```
 
-下表中从「上架资料历史合并」到「飞书多维表字段格式」的十个技能都提供离线示例和测试。按各自 README 安装依赖，再从对应技能目录运行 `python -m pytest -q tests`。在智能体中使用时，请保留整个技能目录和其中的 `SKILL.md`，以便找到脚本、模板和样例。
+下表从「上架资料历史合并」到「商品标题生成」的 23 个技能都提供离线示例和测试。按各自 README 安装依赖，再从对应技能目录运行 `python -m pytest -q tests`。在智能体中使用时，请保留整个技能目录和其中的 `SKILL.md`，以便找到脚本、模板和样例。
+
+想整理商品素材，可以先用「商品素材索引」查缺图，再用「商品图片质检」检查相似图，最后用「详情页拼接与切片」准备交付。每一步都可以单独使用。首次试用请先跑虚构示例，真实账单、平台导出和媒体文件请保存在仓库外。
 
 ## 目录结构
 
@@ -82,6 +84,19 @@ Open-Workflow/
 | 项目开源与脱敏 | skills | 按文件清单预览敏感项和替换结果，生成独立的本地审阅目录 | [README](skills/项目开源与脱敏/README.md) |
 | 电商上架模板 | skills | 检查上架资料、规格、库存和图片，对照本地商品快照 | [README](skills/电商上架模板/README.md) |
 | 飞书多维表字段格式 | skills | 离线核对新增记录的字段类型、选项、时间和关联值 | [README](skills/飞书多维表字段格式/README.md) |
+| 飞书多维表归档 | skills | 把完整记录快照存入本地 DuckDB，核对重复、历史冲突并离线查询。云端记录保持不变 | [README](skills/飞书多维表归档/README.md) |
+| 货盘表指定货号插图 | skills | 按指定货号给 Excel 空白行补缩略图及原图链接。原生另存需 Windows 桌面 Excel | [README](skills/货盘表指定货号插图/README.md) |
+| 生意参谋商品流量批量下载 | skills | 按商品拆分下载任务，续下缺批，检查商品与日期覆盖后合并流量来源报表 | [README](skills/生意参谋商品流量批量下载/README.md) |
+| 京东商品关键词排名 | skills | 核对分日报表是否齐全，按商品和搜索词整理排名及较前日变化 | [README](skills/京东商品关键词排名/README.md) |
+| 万相台操作记录同步 | skills | 用操作快照核对推广调整历史，去重、补漏并生成本地台账 | [README](skills/万相台操作记录同步/README.md) |
+| 商品素材索引 | skills | 按完整货号和颜色检索本地图片与视频，列出缺失素材 | [README](skills/商品素材索引/README.md) |
+| 商品视频匹配与批量打包 | skills | 检查视频时长、分辨率和重复内容，按商品或货号分批打包并回读 ZIP | [README](skills/商品视频匹配与批量打包/README.md) |
+| 小红书商单制作 | skills | 把商家简报、路线文案和图片槽位整理成制作单，管理修订和 PSD 验收 | [README](skills/小红书商单制作/README.md) |
+| 剪映草稿编辑 | skills | 检查剪辑时间线和素材，按需生成可导入的本地草稿包 | [README](skills/剪映草稿编辑/README.md) |
+| 家庭记账 | skills | 合并微信和支付宝账单，核对退款和重复流水，按类别汇总净支出 | [README](skills/家庭记账/README.md) |
+| 商品图片质检 | skills | 检查坏图、近似图和图片质量，保留原件供人工复核 | [README](skills/商品图片质检/README.md) |
+| 详情页拼接与切片 | skills | 将详情图自然排序、统一宽度并连续分片，核对输出数量和字节大小 | [README](skills/详情页拼接与切片/README.md) |
+| 商品标题生成 | skills | 按给定类目、确认年份和属性优先级生成标题，保留已有标题并列出冲突 | [README](skills/商品标题生成/README.md) |
 
 ## 现有工具包
 
