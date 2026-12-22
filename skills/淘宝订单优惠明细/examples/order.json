@@ -1,0 +1,19 @@
+{
+  "order": "0000000001",
+  "children": [
+    {"order": "0000000002", "quantity": "×2", "promotions": ["演示店铺券减 8.00 元"]}
+  ],
+  "consumer": "97.00",
+  "merchant": "95.00",
+  "versions": [
+    [
+      {"name": "商品总价", "amount": "100.00", "children": []},
+      {
+        "name": "店铺优惠", "amount": "-8.00",
+        "children": [{"name": "演示店铺券", "amount": "-8.00", "children": []}]
+      },
+      {"name": "运费", "amount": "5.00", "children": []},
+      {"name": "实付款", "amount": "97.00", "children": []}
+    ]
+  ]
+}

@@ -75,6 +75,7 @@ Open-Workflow/
 |---|---|---|---|
 | 01-日报数据同步飞书 | skills | 把每日数据（多维表/本地库）append_only 归档到飞书长期历史库 | [README](skills/01-日报数据同步飞书/README.md) |
 | 电商每日数据统计 | 工作流 | 查询并按单表运行淘宝和京东日统下载流程，保存本地原件与回执 | [README](工作流/电商每日数据统计/README.md) |
+| 淘宝订单优惠明细 | skills | 用自己的千牛登录会话按订单号只读提取优惠名称、金额和层级 | [README](skills/淘宝订单优惠明细/README.md) |
 | 京东 POP 商品上架 | skills | 核对商品和 SKU 资料，按草稿、提交暂不上架或在售目标操作并回读 | [README](skills/京东POP商品上架/README.md) |
 | 京东自营批量发品 | skills | 核对自营类目原生模板与鞋类图片 ZIP，逐包上传并回读导入任务 | [README](skills/京东自营批量发品/README.md) |
 | 京东到手价查询 | skills | CDP 抓取京东商家后台 market-risk 全量普惠到手价 + 活动明细, 写入飞书电子表格 A-F 六列 | [README](skills/京东到手价查询/README.md) |
