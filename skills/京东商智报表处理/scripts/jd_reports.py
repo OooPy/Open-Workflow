@@ -46,7 +46,12 @@ KINDS = {
         "buyers": ("成交客户数", "支付买家数"),
     },
     "spu": {"spu": ("SPU", "SPUID", "商品SPU"), "visitors": ("商品访客数", "访客数")},
-    "flow": {**CH, "visitors": ("引入商详访客数", "访客数")},
+    "flow": {
+        **CH,
+        "visitors": ("引入商详访客数", "访客数"),
+        "amount": (*BASE["amount"], "引入成交金额"),
+        "orders": (*BASE["orders"], "引入成交单量"),
+    },
 }
 RATE = ("成交转化率", "店铺成交转化率", "访客成交转化率")
 

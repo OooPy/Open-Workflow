@@ -74,6 +74,7 @@ Open-Workflow/
 | 项目 | 归类 | 做什么 | 文档 |
 |---|---|---|---|
 | 01-日报数据同步飞书 | skills | 把每日数据（多维表/本地库）append_only 归档到飞书长期历史库 | [README](skills/01-日报数据同步飞书/README.md) |
+| 电商每日数据统计 | 工作流 | 查询并按单表运行淘宝和京东日统下载流程，保存本地原件与回执 | [README](工作流/电商每日数据统计/README.md) |
 | 京东到手价查询 | skills | CDP 抓取京东商家后台 market-risk 全量普惠到手价 + 活动明细, 写入飞书电子表格 A-F 六列 | [README](skills/京东到手价查询/README.md) |
 | AI参考图智能生图 | 工作流 | 把产品事实和参考图职责编译为逐图 Prompt，支持 ChatGPT 官网人工模式与可选 OpenAI 官方 API，含幂等状态、导入、QC 和人工验收 | [README](工作流/AI参考图智能生图/README.md) |
 | 上架资料历史合并 | skills | 预览多份上架资料的重复项和公式风险，按计划合并纯值，备份后回读 | [README](skills/上架资料历史合并/README.md) |
