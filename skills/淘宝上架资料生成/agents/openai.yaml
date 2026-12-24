@@ -1,0 +1,6 @@
+interface:
+  display_name: "淘宝上架资料生成"
+  short_description: "按货号查唯品会和采购表，生成淘宝款式信息纯值表并报告缺项"
+  default_prompt: "按我给的完整货号生成淘宝上架资料，按日期和批次保存，并列出缺唯品会资料和待核字段。"
+policy:
+  allow_implicit_invocation: true

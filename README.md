@@ -81,6 +81,7 @@ Open-Workflow/
 | 京东自营批量发品 | skills | 核对自营类目原生模板与鞋类图片 ZIP，逐包上传并回读导入任务 | [README](skills/京东自营批量发品/README.md) |
 | 京东到手价查询 | skills | CDP 抓取京东商家后台 market-risk 全量普惠到手价 + 活动明细, 写入飞书电子表格 A-F 六列 | [README](skills/京东到手价查询/README.md) |
 | AI参考图智能生图 | 工作流 | 把产品事实和参考图职责编译为逐图 Prompt，支持 ChatGPT 官网人工模式与可选 OpenAI 官方 API，含幂等状态、导入、QC 和人工验收 | [README](工作流/AI参考图智能生图/README.md) |
+| 淘宝上架资料生成 | skills | 按完整货号匹配唯品会和采购资料，导出淘宝纯值款式表并提示缺项 | [README](skills/淘宝上架资料生成/README.md) |
 | 上架资料历史合并 | skills | 预览多份上架资料的重复项和公式风险，按计划合并纯值，备份后回读 | [README](skills/上架资料历史合并/README.md) |
 | 新货号视觉属性表制作 | skills | 根据货号匹配本地图片，在 Excel 副本中生成缩略图并列出缺图项 | [README](skills/新货号视觉属性表制作/README.md) |
 | 淘宝品牌新享统计 | skills | 核对活动明细与汇总，生成并回读 Excel 报表 | [README](skills/淘宝品牌新享统计/README.md) |
